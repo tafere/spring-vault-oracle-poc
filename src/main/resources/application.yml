@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: spring-vault-oracle-poc
+
+app:
+  vault:
+    uri: http://127.0.0.1:8200
+    # Dev-mode root token (PoC only — use AppRole/K8s auth in real projects)
+    token: root
+    # Static role endpoint — Vault rotates this user's password every 5 min
+    static-creds-path: database/static-creds/oracle-static
+
+  datasource:
+    # gvenzl/oracle-free Docker image default service
+    url: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+
+  rotation:
+    # How often the app polls Vault to detect a rotation (ms).
+    # Vault rotates every 300s; polling every 30s catches it quickly.
+    poll-interval-ms: 30000
+
+logging:
+  level:
+    com.tafere.vaultpoc: INFO

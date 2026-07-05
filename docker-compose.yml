@@ -1,0 +1,18 @@
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim
+    container_name: oracle-free
+    ports:
+      - "1521:1521"
+    environment:
+      # SYSTEM / SYS password
+      ORACLE_PASSWORD: OraclePwd123
+      # Auto-creates the app user on first startup (password will be
+      # rotated by Vault right away anyway)
+      APP_USER: APPUSER
+      APP_USER_PASSWORD: StartPwd_123
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+
+volumes:
+  oracle-data:

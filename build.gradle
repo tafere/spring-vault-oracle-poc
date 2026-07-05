@@ -1,0 +1,36 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.3'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.tafere'
+version = '0.0.1-SNAPSHOT'
+description = 'Spring Boot + HashiCorp Vault Oracle password rotation PoC'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+
+    // Spring Vault client (talks to the Vault HTTP API)
+    implementation 'org.springframework.vault:spring-vault-core:3.2.0'
+
+    // Oracle JDBC driver (version managed by Spring Boot's BOM)
+    runtimeOnly 'com.oracle.database.jdbc:ojdbc11'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

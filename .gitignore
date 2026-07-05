@@ -1,0 +1,19 @@
+.gradle/
+build/
+out/
+bin/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+
+# Local secrets / instant client downloads
+instantclient*/
+*.zip
