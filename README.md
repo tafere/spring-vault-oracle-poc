@@ -153,3 +153,4 @@ The 5-minute rotation itself lives in Vault (`rotation_period=300` in `scripts/v
     ├── service/PasswordRotationMonitor.java     Detects rotation, logs, hot-swaps
     └── web/HelloController.java        GET /hello (proves DB connectivity)
 ```
+# spring-vault-oracle-poc
